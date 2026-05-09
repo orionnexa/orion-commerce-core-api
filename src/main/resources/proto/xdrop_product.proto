@@ -1,0 +1,69 @@
+syntax = "proto3";
+
+package xdrop;
+
+option java_package = "com.orbitronx.xdrop.grpc.proto";
+option java_outer_classname = "XDropProto";
+option java_multiple_files = true;
+
+// Product message
+message Product {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  double price = 4;
+  double original_price = 5;
+  string category = 6;
+  string seller_name = 7;
+  bool seller_verified = 8;
+  double rating = 9;
+  int32 review_count = 10;
+  int64 likes = 11;
+  int32 comments = 12;
+  string status = 13;
+  string video_url = 14;
+  string thumbnail_url = 15;
+}
+
+// List products
+message ListProductsRequest {
+  int32 page = 1;
+  int32 size = 2;
+  string category = 3;
+  string search_query = 4;
+}
+
+message ListProductsResponse {
+  repeated Product products = 1;
+  int32 total_count = 2;
+  int32 page = 3;
+  int32 size = 4;
+}
+
+// Get single product
+message GetProductRequest {
+  string product_id = 1;
+}
+
+message GetProductResponse {
+  Product product = 1;
+  bool found = 2;
+}
+
+// Like product
+message LikeProductRequest {
+  string product_id = 1;
+  string user_id = 2;
+}
+
+message LikeProductResponse {
+  bool success = 1;
+  int64 new_like_count = 2;
+}
+
+// Product service
+service ProductService {
+  rpc ListProducts(ListProductsRequest) returns (ListProductsResponse);
+  rpc GetProduct(GetProductRequest) returns (GetProductResponse);
+  rpc LikeProduct(LikeProductRequest) returns (LikeProductResponse);
+}
